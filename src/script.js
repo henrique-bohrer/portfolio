@@ -244,6 +244,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const langToggle = document.getElementById('lang-toggle');
   const langOptions = langToggle ? langToggle.querySelectorAll('.lang-option') : [];
+  const themeToggle = document.getElementById('theme-toggle');
+  const metaThemeColor = document.getElementById('meta-theme-color');
   let currentLang = localStorage.getItem('portfolioLanguage') || 'pt-BR';
   if (!translations[currentLang]) currentLang = 'pt-BR';
 
@@ -301,9 +303,6 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ========================================================================
      2. TEMA CLARO / ESCURO (Light como padrão)
      ======================================================================== */
-  const themeToggle = document.getElementById('theme-toggle');
-  const metaThemeColor = document.getElementById('meta-theme-color');
-
   const applyTheme = (theme) => {
     const resolved = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', resolved);
