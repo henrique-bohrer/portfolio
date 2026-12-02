@@ -1,254 +1,627 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-lang-key="pageTitle">Henrique Bressiani Bohrer - Desenvolvedor & Analista de Dados</title>
-  <link rel="stylesheet" href="src/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+  <title data-i18n="pageTitle">Henrique Bressiani Bohrer — Analista de Dados &amp; Desenvolvedor Web</title>
+  <meta name="description"
+    content="Portfólio de Henrique Bressiani Bohrer — Analista de Dados e Desenvolvedor Web em Curitiba, PR. Projetos em Power BI, SQL, Python e JavaScript.">
+  <meta name="theme-color" content="#fafafa" id="meta-theme-color">
+
+  <!-- Favicon SVG minimalista -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='28' font-weight='700'%3EHB%3C/text%3E%3C/svg%3E">
+
+  <!-- Tipografia moderna -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Evita flash de tema antes do CSS carregar -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('portfolioTheme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="src/style.css">
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link" data-i18n="skipToContent">Pular para o conteúdo</a>
 
-  <div class="fixed-elements-left">
-    <ul class="social-links">
-      <li><a href="https://github.com/henrique-bohrer" target="_blank" aria-label="GitHub"><i
-            class="fa-brands fa-github"></i></a></li>
-      <li><a href="https://www.linkedin.com/in/henrique-bressiani-bohrer-9457a5207/" target="_blank"
-          aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a></li>
-      <li><a href="https://wa.me/5549984287347" target="_blank" aria-label="WhatsApp"><i
-            class="fa-brands fa-whatsapp"></i></a></li>
-      <li><a href="https://www.instagram.com/henriquebbohrer/" target="_blank" aria-label="Instagram"><i
-            class="fa-brands fa-instagram"></i></a></li>
-    </ul>
-  </div>
-  <div class="fixed-elements-right">
-    <a href="mailto:henrique300415@gmail.com" class="email-link">henrique300415@gmail.com</a>
-  </div>
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Henrique Bohrer — Início">
+        <span class="brand-mark">HB</span>
+        <span class="brand-name">Henrique Bohrer</span>
+      </a>
 
-  <header class="header">
-    <nav class="navbar">
-      <a href="#hero" class="logo">H.</a>
-      <ul class="nav-links">
-        <li><a href="#about" data-lang-key="navAbout">Sobre</a></li>
-        <li><a href="#experience" data-lang-key="navExperience">Jornada</a></li>
-        <li><a href="#projects" data-lang-key="navProjects">Projetos</a></li>
-        <li><a href="#resume" data-lang-key="navResume">Currículo</a></li>
-        <li><a href="#contact" data-lang-key="navContact">Contato</a></li>
-        <li><button id="language-toggle" class="btn-lang">English</button></li>
-      </ul>
-      <div id="menu-toggle">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="#projects" class="nav-link" data-i18n="navProjects">Projetos</a></li>
+          <li><a href="#about" class="nav-link" data-i18n="navAbout">Sobre</a></li>
+          <li><a href="#journey" class="nav-link" data-i18n="navJourney">Trajetória</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="navContact">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="lang-toggle" class="icon-pill" aria-label="Alternar idioma">
+          <span class="lang-option is-active" data-lang="pt-BR">PT</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-option" data-lang="en-US">EN</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Alternar tema claro e escuro"
+          title="Alternar tema">
+          <!-- Ícone Lua (mostrado no modo claro) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <!-- Ícone Sol (mostrado no modo escuro) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+
+        <button type="button" id="menu-toggle" class="icon-btn menu-btn" aria-label="Abrir menu" aria-expanded="false"
+          aria-controls="mobile-menu">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="7" y2="7" />
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="17" y2="17" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
       </div>
-    </nav>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="#projects" class="mobile-nav-link" data-i18n="navProjects">Projetos</a>
+        <a href="#about" class="mobile-nav-link" data-i18n="navAbout">Sobre</a>
+        <a href="#journey" class="mobile-nav-link" data-i18n="navJourney">Trajetória</a>
+        <a href="#contact" class="mobile-nav-link" data-i18n="navContact">Contato</a>
+        <a href="src/curriculo-henrique-bohrer.pdf" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary mobile-cta" data-i18n="heroResumeBtn">Baixar currículo</a>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <div class="container">
-      <section id="hero" class="section">
-        <p class="hero-intro" data-lang-key="heroIntro">Oi, meu nome é</p>
-        <h1 class="hero-title">Henrique Bressiani Bohrer.</h1>
-        <h2 class="hero-subtitle" data-lang-key="heroSubtitle">Transformo ideias em web e dados em insights.</h2>
-        <p class="hero-description" data-lang-key="heroDescription">
-          Sou um desenvolvedor e analista de dados que adora criar soluções web intuitivas e extrair insights valiosos
-          de dados.
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="top" class="hero section">
+      <div class="container hero-container">
+        <div class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="heroBadge">Disponível para oportunidades em Dados &amp; Tecnologia · Curitiba, PR</span>
+        </div>
+
+        <h1 class="hero-title">Henrique Bressiani Bohrer</h1>
+        <p class="hero-role" data-i18n="heroRole">Analista de Dados &amp; Desenvolvedor Web.</p>
+
+        <p class="hero-description" data-i18n="heroDescription">
+          Transformo dados em relatórios estratégicos com Power BI e SQL e desenvolvo aplicações web rápidas, limpas e
+          intuitivas com JavaScript.
         </p>
-        <a href="#projects" class="btn" data-lang-key="heroButton">Conheça meus trabalhos</a>
-      </section>
 
-      <section id="about" class="section">
-        <h2 class="section-title" data-lang-key="aboutTitle">Sobre Mim</h2>
-        <div class="about-content">
-          <div class="about-text">
-            <p data-lang-key="aboutParagraph1">Minha jornada na tecnologia é movida pela curiosidade e pelo desejo de
-              otimizar processos. Com foco em desenvolvimento web e análise de dados, busco criar aplicações funcionais
-              e, ao mesmo tempo, utilizar dados para descobrir padrões e guiar decisões estratégicas.</p>
-            <p data-lang-key="aboutParagraph2">Estas são algumas das ferramentas que uso no meu dia a dia:</p>
-            <ul class="skills-list">
-              <li>JavaScript (ES6+)</li>
-              <li>PHP</li>
-              <li>HTML & CSS</li>
-              <li>Python</li>
-              <li>MySQL</li>
-              <li>Power BI</li>
-            </ul>
-          </div>
-          <div class="about-image">
-            <img src="src/images/foto-perfil.jpg" alt="Foto de Henrique Bressiani Bohrer">
-          </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            <span data-i18n="heroProjectsBtn">Ver projetos</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a href="src/curriculo-henrique-bohrer.pdf" target="_blank" rel="noopener noreferrer"
+            class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" x2="12" y1="15" y2="3" />
+            </svg>
+            <span data-i18n="heroResumeBtn">Baixar currículo</span>
+          </a>
         </div>
-      </section>
 
-      <section id="experience" class="section">
-        <h2 class="section-title" data-lang-key="experienceTitle">Minha Jornada</h2>
-        <div class="experience-timeline">
-          <div class="timeline-item">
-            <div class="timeline-icon"><i class="fa-solid fa-briefcase"></i></div>
-            <div class="timeline-content">
-              <p class="timeline-date" data-lang-key="exp1Date">Julho 2025 - Presente</p>
-              <h3 class="timeline-title" data-lang-key="exp1Title">Estagiário de TI <span class="timeline-company">@
-                  TDF</span></h3>
-              <p class="timeline-description" data-lang-key="exp1Description">Desenvolvo relatórios com a ferramenta do
-                Power BI apresentando vendas diárias, semanais e mensais da empresa. Facilitando o controle de meta dos
-                funcionários e uma visão geral da empresa.</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-            <div class="timeline-content">
-              <p class="timeline-date" data-lang-key="edu1Date">Cursando - 5º Período</p>
-              <h3 class="timeline-title" data-lang-key="edu1Title">Análise e Desenvolvimento de Sistemas <span
-                  class="timeline-company">@ UniOPET</span></h3>
-              <p class="timeline-description" data-lang-key="edu1Description">Aplicando conceitos de engenharia de
-                software em projetos práticos e aprofundando conhecimentos em PHP, Python, JavaScript e MySQL.</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-            <div class="timeline-content">
-              <p class="timeline-date" data-lang-key="edu2Date">Concluído</p>
-              <a href="src/analista-de-bi.pdf" target="_blank" class="timeline-title-link">
-                <h3 class="timeline-title" data-lang-key="edu2Title">
-                  Curso de Analista de BI <span class="timeline-company">@ Escola DNC</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square link-icon"></i>
+        <div class="hero-links" aria-label="Links profissionais">
+          <a href="https://github.com/henrique-bohrer" target="_blank" rel="noopener noreferrer" class="social-pill">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/henrique-bressiani-bohrer-9457a5207/" target="_blank"
+            rel="noopener noreferrer" class="social-pill">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="mailto:henrique300415@gmail.com" class="social-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>henrique300415@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projetos -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="projectsEyebrow">Portfólio</span>
+          <h2 class="section-title" data-i18n="projectsTitle">Projetos em Destaque</h2>
+          <p class="section-subtitle" data-i18n="projectsSubtitle">
+            Aplicações web e soluções de Business Intelligence construídas com foco em clareza, usabilidade e resultado
+            prático.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Projeto 1: DevFlow Pomodoro -->
+          <article class="project-card reveal">
+            <a href="https://devflow-pomodoro.netlify.app/" target="_blank" rel="noopener noreferrer"
+              class="project-media" aria-label="Abrir DevFlow Pomodoro">
+              <img src="src/images/projeto-devflow.png"
+                alt="Interface do aplicativo DevFlow Pomodoro com cronômetro circular, lista de tarefas e rádio ambiente"
+                loading="lazy">
+            </a>
+
+            <div class="project-body">
+              <span class="project-category" data-i18n="projDevFlowBadge">Web App · Produtividade</span>
+              <div class="project-top">
+                <h3 class="project-title">
+                  <a href="https://devflow-pomodoro.netlify.app/" target="_blank" rel="noopener noreferrer"
+                    data-i18n="projDevFlowTitle">DevFlow Pomodoro</a>
                 </h3>
-              </a>
-              <p class="timeline-description" data-lang-key="edu2Description">Capacitação focada em transformar dados
-                brutos em dashboards interativos para suportar decisões de negócio.</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-icon"><i class="fa-solid fa-briefcase"></i></div>
-            <div class="timeline-content">
-              <p class="timeline-date">2023 - 2025</p>
-              <h3 class="timeline-title" data-lang-key="exp2Title">Atendimento ao Cliente <span
-                  class="timeline-company">@ SoftMarketing</span></h3>
-              <p class="timeline-description" data-lang-key="exp2Description">Desenvolvi habilidades de comunicação e
-                resolução de problemas no atendimento direto ao cliente.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" class="section">
-        <h2 class="section-title" data-lang-key="projectsTitle">Projetos que Tive Orgulho de Construir</h2>
-        <ul class="projects-grid">
-          <li class="project-card">
-            <div class="project-card-header">
-              <div class="project-icon"><i class="fa-solid fa-chart-line"></i></div>
-              <div class="project-links">
-                <!-- Link para o projeto pode ser adicionado aqui -->
+                <div class="project-links">
+                  <a href="https://github.com/henrique-bohrer/devflow" target="_blank" rel="noopener noreferrer"
+                    class="project-icon-link" aria-label="Código no GitHub" title="Ver código no GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                    </svg>
+                  </a>
+                  <a href="https://devflow-pomodoro.netlify.app/" target="_blank" rel="noopener noreferrer"
+                    class="project-icon-link" aria-label="Abrir projeto ao vivo" title="Ver ao vivo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  </a>
+                </div>
               </div>
+
+              <p class="project-description" data-i18n="projDevFlowDescription">
+                Aplicação de produtividade para foco sem distrações, com cronômetro Pomodoro personalizável, presets de
+                ciclo, atalhos de teclado, lista de tarefas integrada, rádio ambiente com 5 estações e suporte bilíngue
+                (PT/EN).
+              </p>
+
+              <ul class="tech-tags" aria-label="Tecnologias utilizadas">
+                <li>JavaScript</li>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>i18n</li>
+              </ul>
             </div>
-            <div class="project-card-body">
-              <h3 class="project-title" data-lang-key="projPowerBiTitle">Dashboard de Vendas no Power BI</h3>
-              <p class="project-description" data-lang-key="projPowerBiDescription">Desenvolvimento de um dashboard
-                interativo que monitora KPIs de vendas, oferecendo insights sobre performance de produtos, metas e
-                tendências de mercado para otimizar a tomada de decisão.</p>
+          </article>
+
+          <!-- Projeto 2: Mage Clicker -->
+          <article class="project-card reveal">
+            <a href="https://mage-clicker.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-media"
+              aria-label="Abrir Mage Clicker">
+              <img src="src/images/projeto-mage-clicker.png"
+                alt="Tela de gameplay do jogo Mage Clicker mostrando o mago de fogo em pixel-art, atributos de mana e menus de loja, quests e aventuras"
+                loading="lazy">
+            </a>
+
+            <div class="project-body">
+              <span class="project-category" data-i18n="projMageBadge">Game · HTML5 Canvas</span>
+              <div class="project-top">
+                <h3 class="project-title">
+                  <a href="https://mage-clicker.netlify.app/" target="_blank" rel="noopener noreferrer"
+                    data-i18n="projMageTitle">Mage Clicker</a>
+                </h3>
+                <div class="project-links">
+                  <a href="https://mage-clicker.netlify.app/" target="_blank" rel="noopener noreferrer"
+                    class="project-icon-link" aria-label="Abrir projeto ao vivo" title="Ver ao vivo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <p class="project-description" data-i18n="projMageDescription">
+                Jogo clicker/idle em estética pixel-art com 6 classes elementais, progressão de mana, nível e sistema de
+                prestige, além de loja de upgrades, missões, caixas de skins, inventário e mapa de aventuras.
+              </p>
+
+              <ul class="tech-tags" aria-label="Tecnologias utilizadas">
+                <li>JavaScript</li>
+                <li>HTML5 Canvas</li>
+                <li>CSS3</li>
+                <li>Game Loop</li>
+              </ul>
             </div>
-            <div class="project-card-footer">
-              <ul class="project-tech-list">
+          </article>
+
+          <!-- Projeto 3: Dashboard Power BI -->
+          <article class="project-card reveal">
+            <div class="project-media project-media-static">
+              <img src="src/images/projeto-power-bi-mockup.svg"
+                alt="Visualização ilustrativa de dashboard gerencial de vendas e metas desenvolvido em Power BI"
+                loading="lazy">
+            </div>
+
+            <div class="project-body">
+              <span class="project-category" data-i18n="projPowerBiBadge">BI &amp; Analytics</span>
+              <div class="project-top">
+                <h3 class="project-title" data-i18n="projPowerBiTitle">Dashboard de Vendas &amp; Metas</h3>
+                <span class="project-private-tag" data-i18n="projPowerBiNote">Corporativo</span>
+              </div>
+
+              <p class="project-description" data-i18n="projPowerBiDescription">
+                Modelagem de dados e painel interativo em Power BI para acompanhamento de vendas diárias, semanais e
+                mensais, metas individuais e indicadores gerenciais de apoio à decisão.
+              </p>
+
+              <ul class="tech-tags" aria-label="Tecnologias utilizadas">
                 <li>Power BI</li>
                 <li>DAX</li>
                 <li>SQL</li>
+                <li>Excel</li>
               </ul>
             </div>
-          </li>
-          <li class="project-card">
-            <div class="project-card-header">
-              <div class="project-icon"><i class="fa-solid fa-code-branch"></i></div>
-              <div class="project-links">
-                <a href="https://github.com/henrique-bohrer/devflow" target="_blank" aria-label="GitHub"
-                  title="Ver no GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="https://devflow-pomodoro.netlify.app/" target="_blank" aria-label="Live Demo"
-                  title="Ver ao Vivo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-              </div>
-            </div>
-            <div class="project-card-body">
-              <h3 class="project-title"><a href="https://devflow-pomodoro.netlify.app/" target="_blank"
-                  data-lang-key="projDevFlowTitle">DevFlow - Pomodoro para Devs</a></h3>
-              <p class="project-description" data-lang-key="projDevFlowDescription">Plataforma de produtividade com a
-                técnica Pomodoro. Permite aos usuários gerenciar tarefas e cronometrar sessões de trabalho de forma
-                eficiente, com um back-end robusto em PHP.</p>
-            </div>
-            <div class="project-card-footer">
-              <ul class="project-tech-list">
-                <li>PHP</li>
-                <li>MySQL</li>
-                <li>JavaScript</li>
-                <li>HTML & CSS</li>
-              </ul>
-            </div>
-          </li>
-          <li class="project-card">
-            <div class="project-card-header">
-              <div class="project-icon"><i class="fa-solid fa-gamepad"></i></div>
-              <div class="project-links">
-                <a href="https://github.com/henrique-bohrer/Quiz-de-Programacao" target="_blank" aria-label="GitHub"
-                  title="Ver no GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="https://quiz-prog.netlify.app/" target="_blank" aria-label="Live Demo"
-                  title="Ver ao Vivo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-              </div>
-            </div>
-            <div class="project-card-body">
-              <h3 class="project-title"><a href="https://quiz-prog.netlify.app/" target="_blank"
-                  data-lang-key="projQuizTitle">Quiz de Programação</a></h3>
-              <p class="project-description" data-lang-key="projQuizDescription">Quiz interativo com perguntas sobre
-                tecnologia. O projeto foi criado para testar e aprimorar conhecimentos de programação de forma lúdica
-                e desafiadora.</p>
-            </div>
-            <div class="project-card-footer">
-              <ul class="project-tech-list">
-                <li>JavaScript</li>
-                <li>HTML</li>
-                <li>CSS</li>
-              </ul>
-            </div>
-          </li>
-        </ul>
-      </section>
-
-      <section id="resume" class="section">
-        <h2 class="section-title" data-lang-key="resumeTitle">Meu Currículo</h2>
-        <div class="resume-content">
-          <p data-lang-key="resumeDescription">Quer todos os detalhes da minha trajetória em um formato mais
-            tradicional? Meu currículo completo está a um clique de distância.</p>
-          <a href="src/curriculo-henrique-bohrer.pdf" target="_blank" class="btn" data-lang-key="resumeButton"><i
-              class="fa-solid fa-download"></i> Baixar Currículo</a>
+          </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="contact" class="section">
-        <h2 class="section-title center" data-lang-key="contactTitle">E agora?</h2>
-        <p class="contact-text" data-lang-key="contactDescription">Atualmente estou buscando novas oportunidades e
-          adoraria ouvir sobre projetos interessantes. Se você tem uma ideia, uma pergunta ou apenas quer dizer um "oi",
-          meu inbox está sempre aberto!</p>
-        <a href="mailto:henrique300415@gmail.com" class="btn" data-lang-key="contactButton">Mande uma mensagem</a>
-      </section>
-    </div>
+    <!-- Sobre & Habilidades -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="aboutEyebrow">Perfil</span>
+          <h2 class="section-title" data-i18n="aboutTitle">Sobre Mim</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-content reveal">
+            <p class="about-lead" data-i18n="aboutLead">
+              Combino visão analítica de negócios com desenvolvimento front-end para criar relatórios claros e
+              interfaces funcionais.
+            </p>
+            <p data-i18n="aboutParagraph1">
+              Estudante de Análise de Sistemas (UniOPET) com formação em Análise de BI pela Escola DNC. Tenho
+              experiência prática em tratamento de dados, Power BI (DAX), SQL e rotinas de controle fiscal e estoque —
+              sempre buscando reduzir retrabalho e aumentar a eficiência operacional.
+            </p>
+            <p data-i18n="aboutParagraph2">
+              Em paralelo, desenvolvo projetos web com JavaScript, HTML e CSS com atenção à performance, clareza de
+              código e experiência do usuário. Tenho perfil comunicativo e adaptável, com inglês fluente para leitura,
+              escrita e colaboração técnica.
+            </p>
+
+            <div class="skills-groups">
+              <div class="skill-group">
+                <h3 class="skill-group-title" data-i18n="skillsDataTitle">Dados &amp; Business Intelligence</h3>
+                <ul class="skill-pills">
+                  <li>Power BI</li>
+                  <li>DAX</li>
+                  <li>SQL</li>
+                  <li>MySQL</li>
+                  <li>Python</li>
+                  <li>Excel</li>
+                </ul>
+              </div>
+
+              <div class="skill-group">
+                <h3 class="skill-group-title" data-i18n="skillsDevTitle">Desenvolvimento Web</h3>
+                <ul class="skill-pills">
+                  <li>JavaScript (ES6+)</li>
+                  <li>HTML5 &amp; CSS3</li>
+                  <li>TypeScript</li>
+                  <li>React</li>
+                  <li>PHP</li>
+                  <li>Git &amp; GitHub</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <aside class="about-aside reveal">
+            <div class="profile-card">
+              <div class="profile-photo-wrap">
+                <img src="src/images/foto-perfil.jpg" alt="Foto de Henrique Bressiani Bohrer" class="profile-photo"
+                  loading="lazy">
+              </div>
+              <dl class="profile-meta">
+                <div>
+                  <dt data-i18n="metaLocationLabel">Localização</dt>
+                  <dd data-i18n="metaLocationValue">Curitiba, PR — Brasil</dd>
+                </div>
+                <div>
+                  <dt data-i18n="metaLanguagesLabel">Idiomas</dt>
+                  <dd data-i18n="metaLanguagesValue">Português (Nativo) · Inglês (Fluente)</dd>
+                </div>
+                <div>
+                  <dt data-i18n="metaFocusLabel">Foco</dt>
+                  <dd data-i18n="metaFocusValue">Análise de Dados &amp; Front-End</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trajetória: Experiência + Formação -->
+    <section id="journey" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="journeyEyebrow">Experiência &amp; Educação</span>
+          <h2 class="section-title" data-i18n="journeyTitle">Minha Trajetória</h2>
+        </div>
+
+        <div class="journey-grid">
+          <!-- Bloco 1: Experiência Profissional -->
+          <div class="journey-column reveal">
+            <div class="column-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+              <h3 data-i18n="expHeading">Experiência Profissional</h3>
+            </div>
+
+            <ol class="entry-list">
+              <li class="entry-card">
+                <div class="entry-header">
+                  <span class="entry-date" data-i18n="exp1Date">Mai 2026 – Atual</span>
+                  <span class="entry-pill" data-i18n="expCurrentBadge">Atual</span>
+                </div>
+                <h4 class="entry-title" data-i18n="exp1Title">Auxiliar Administrativo</h4>
+                <p class="entry-org">Rede Farma Total / Farmasul</p>
+                <p class="entry-desc" data-i18n="exp1Description">
+                  Conferência e gestão de notas fiscais (identificação de divergências de cadastro e pedidos, abertura
+                  de protocolos de devolução com fornecedores), além de ajustes de estoque e reportes de contagem para
+                  apoiar a ciclagem de compras.
+                </p>
+              </li>
+
+              <li class="entry-card">
+                <div class="entry-header">
+                  <span class="entry-date" data-i18n="exp2Date">Set 2025 – Abr 2026</span>
+                </div>
+                <h4 class="entry-title" data-i18n="exp2Title">Repositor &amp; Auxiliar de Depósito</h4>
+                <p class="entry-org">Rede Condor</p>
+                <p class="entry-desc" data-i18n="exp2Description">
+                  Atuação inicial como Auxiliar de Depósito na organização de estoque, apoio logístico e análise de
+                  reabastecimento, seguida por Repositor na organização de gôndolas e conferência de preços.
+                </p>
+              </li>
+
+              <li class="entry-card entry-card-highlight">
+                <div class="entry-header">
+                  <span class="entry-date" data-i18n="exp3Date">Jun 2025 – Ago 2025</span>
+                  <span class="entry-pill entry-pill-accent" data-i18n="expTechBadge">Dados &amp; TI</span>
+                </div>
+                <h4 class="entry-title" data-i18n="exp3Title">Estagiário de TI (Projeto)</h4>
+                <p class="entry-org">Trilha do Futebol S.A. (TDF)</p>
+                <p class="entry-desc" data-i18n="exp3Description">
+                  Tratamento de dados e modelagem de relatórios gerenciais em Power BI para acompanhamento de vendas e
+                  metas, alinhamento ágil com os desenvolvedores do aplicativo e apoio em rotinas de tecnologia.
+                </p>
+              </li>
+
+              <li class="entry-card">
+                <div class="entry-header">
+                  <span class="entry-date" data-i18n="exp4Date">Fev 2023 – Abr 2025</span>
+                </div>
+                <h4 class="entry-title" data-i18n="exp4Title">Operador de Atendimento / Call Center</h4>
+                <p class="entry-org">SoftMarketing / NeoBPO</p>
+                <p class="entry-desc" data-i18n="exp4Description">
+                  Atendimento resolutivo para agendamentos de alta complexidade (Amil), utilizando Salesforce (CRM) e
+                  Avaya para registro de protocolos, abertura de chamados e gestão de histórico.
+                </p>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Bloco 2: Formação & Certificações -->
+          <div class="journey-column reveal">
+            <div class="column-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+                <path d="M22 10v6" />
+                <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+              </svg>
+              <h3 data-i18n="eduHeading">Formação &amp; Certificações</h3>
+            </div>
+
+            <ol class="entry-list">
+              <li class="entry-card">
+                <div class="entry-header">
+                  <span class="entry-date" data-i18n="edu1Date">Conclusão prevista: Dez 2027</span>
+                </div>
+                <h4 class="entry-title" data-i18n="edu1Title">Análise de Sistemas de Computação</h4>
+                <p class="entry-org">Faculdade de Tecnologia Opet (UniOPET)</p>
+                <p class="entry-desc" data-i18n="edu1Description">
+                  Graduação focada em engenharia de software, bancos de dados, lógica de programação e desenvolvimento
+                  de sistemas web e analíticos.
+                </p>
+              </li>
+
+              <li class="entry-card">
+                <div class="entry-header">
+                  <span class="entry-date" data-i18n="edu2Date">Concluído · Jan 2025</span>
+                </div>
+                <h4 class="entry-title" data-i18n="edu2Title">Formação em TI &amp; Analista de BI</h4>
+                <p class="entry-org">Escola DNC</p>
+                <p class="entry-desc" data-i18n="edu2Description">
+                  Trilha completa em análise de dados, dashboards interativos em Power BI (DAX), SQL, Python, Excel e
+                  fundamentos de Front-End com React e TypeScript.
+                </p>
+                <a href="src/analista-de-bi.pdf" target="_blank" rel="noopener noreferrer" class="entry-link">
+                  <span data-i18n="edu2CertLink">Ver certificado</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </li>
+
+              <li class="entry-card">
+                <div class="entry-header">
+                  <span class="entry-date" data-i18n="edu3Date">Concluído · Ago 2023</span>
+                </div>
+                <h4 class="entry-title" data-i18n="edu3Title">CST em Cinema, Vídeo e Fotografia</h4>
+                <p class="entry-org">Centro Europeu</p>
+                <p class="entry-desc" data-i18n="edu3Description">
+                  Base sólida em comunicação visual, storytelling e composição — diferencial aplicado na clareza de
+                  dashboards e interfaces digitais.
+                </p>
+              </li>
+
+              <li class="entry-card certs-card">
+                <h4 class="certs-title" data-i18n="certsTitle">Certificações complementares</h4>
+                <ul class="certs-list">
+                  <li>Power BI &amp; DAX — Escola DNC / Planilheiros</li>
+                  <li data-i18n="certSql">Análise de Dados com SQL &amp; Python — Escola DNC</li>
+                  <li data-i18n="certWeb">React, TypeScript, HTML &amp; CSS — Escola DNC</li>
+                  <li data-i18n="certExcel">Análise de Dados com Excel &amp; Regressão Linear — Escola DNC</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="section-eyebrow" data-i18n="contactEyebrow">Contato</span>
+          <h2 class="contact-title" data-i18n="contactTitle">Vamos conversar?</h2>
+          <p class="contact-description" data-i18n="contactDescription">
+            Estou aberto a oportunidades em Análise de Dados, Business Intelligence e Desenvolvimento Web. Se você tem
+            uma vaga, projeto ou quer trocar uma ideia, será um prazer conversar.
+          </p>
+
+          <div class="contact-primary-actions">
+            <a href="mailto:henrique300415@gmail.com" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span data-i18n="contactEmailBtn">Enviar e-mail</span>
+            </a>
+
+            <button type="button" id="copy-email-btn" class="btn btn-secondary"
+              data-email="henrique300415@gmail.com">
+              <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+              <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span id="copy-email-label" data-i18n="contactCopyBtn">Copiar e-mail</span>
+            </button>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/in/henrique-bressiani-bohrer-9457a5207/" target="_blank"
+              rel="noopener noreferrer" class="contact-channel">
+              <span>LinkedIn</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+            <a href="https://github.com/henrique-bohrer" target="_blank" rel="noopener noreferrer"
+              class="contact-channel">
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+            <a href="https://wa.me/5549984287347" target="_blank" rel="noopener noreferrer" class="contact-channel">
+              <span>WhatsApp</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+            <a href="src/curriculo-henrique-bohrer.pdf" target="_blank" rel="noopener noreferrer"
+              class="contact-channel">
+              <span data-i18n="contactResumeLink">Currículo (PDF)</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-social">
-      <a href="https://github.com/henrique-bohrer" target="_blank" aria-label="GitHub"><i
-          class="fa-brands fa-github"></i></a>
-      <a href="https://www.linkedin.com/in/henrique-bressiani-bohrer-9457a5207/" target="_blank"
-        aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-      <a href="https://wa.me/5549984287347" target="_blank" aria-label="WhatsApp"><i
-          class="fa-brands fa-whatsapp"></i></a>
-      <a href="https://www.instagram.com/henriquebbohrer/" target="_blank" aria-label="Instagram"><i
-          class="fa-brands fa-instagram"></i></a>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footerCopy">© 2026 Henrique Bressiani Bohrer. Todos os direitos reservados.</p>
+      <a href="#top" class="back-to-top" data-i18n="backToTop">Voltar ao topo ↑</a>
     </div>
-    <p data-lang-key="footerText">Projetado e desenvolvido por Henrique Bressiani Bohrer</p>
   </footer>
 
   <script src="src/script.js" defer></script>
